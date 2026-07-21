@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-cream: #f7f3ea;
+  --color-sand: #ece4d3;
+  --color-moss-50: #f2f6f1;
+  --color-moss-100: #dce7dc;
+  --color-moss-200: #b9d0b9;
+  --color-moss-400: #6a976f;
+  --color-moss-500: #4f7a56;
+  --color-moss-600: #3f6d4e;
+  --color-moss-700: #2f5340;
+  --color-moss-800: #24402f;
+  --color-clay: #b4794f;
+  --color-clay-dark: #97633f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-moss-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.8s ease both;
+}
