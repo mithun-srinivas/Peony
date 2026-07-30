@@ -1,0 +1,33 @@
+src/config.js
+  s_e15e7c2a7f2847::t_e59dc35dd36a4c 7
+  s_e15e7c2a7f2847::t_6d21cfa2e3035f 17
+src/App.jsx
+  s_e15e7c2a7f2847::t_978d5d18bfce56 328
+  s_e15e7c2a7f2847::t_008c48619cdc5b 215
+  s_e15e7c2a7f2847::t_129992df4905e3 168,171
+  s_e15e7c2a7f2847::t_d7ca1765dd4107 306,314
+  s_e15e7c2a7f2847::t_528cec49f366cd 304-305,307,311
+  s_e15e7c2a7f2847::t_3e337bf33b9c18 31
+  s_e15e7c2a7f2847::t_6d3a3cc4ba65a6 33
+  s_e15e7c2a7f2847::t_d7830a36136b38 13,15-16
+  s_e15e7c2a7f2847::t_375db15c026532 308-310,312-313,315-316
+  s_e15e7c2a7f2847::t_222eb79f60d295 325,330
+.gitignore
+  s_e15e7c2a7f2847::t_d3053524340429 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "f694651bde5b15e7462d0d0b26af8da61906b648",
+  "prompts": {},
+  "sessions": {
+    "s_e15e7c2a7f2847": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "729dca42-d754-4da8-bb68-683345da1763",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "mithun-srinivas <mithunsrinivasappa@gmail.com>"
+    }
+  }
+}
