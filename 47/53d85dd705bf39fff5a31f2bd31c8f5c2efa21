@@ -1,0 +1,19 @@
+src/App.jsx
+  s_e15e7c2a7f2847::t_551faf5dd6e479 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "4753d85dd705bf39fff5a31f2bd31c8f5c2efa21",
+  "prompts": {},
+  "sessions": {
+    "s_e15e7c2a7f2847": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "729dca42-d754-4da8-bb68-683345da1763",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "mithun-srinivas <mithunsrinivasappa@gmail.com>"
+    }
+  }
+}
