@@ -30,7 +30,7 @@ const AMENITIES = [
   { img: uns("1585937421612-70a008356fbe"), title: "Food", text: "Hearty, home-style meals prepared on request." },
   { img: "/photos/8768.jpg", title: "Bath Tub", text: "Soak, relax and unwind at your own pace." },
   { img: uns("1584622650111-993a426fbf0a"), title: "Hot Water", text: "24/7 hot water in every bathroom." },
-  { img: "/photos/8772.jpg", title: "Fully Air-conditioned", text: "Cool, comfortable rooms throughout." },
+  { img: "/photos/8772.jpg", title: "Premium Bedrooms", text: "Spacious, comfortable bedrooms with cosy beds." },
   { img: "/parking.jpg", title: "Parking", text: "Ample private, on-site parking." },
 ];
 
