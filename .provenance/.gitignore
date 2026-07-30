@@ -1,9 +1,0 @@
-# Only the distilled session records are committed. Raw prompt streams and all
-# other local scratch live OUTSIDE the repo (~/.local/state/intent-ledger/…),
-# so nothing sensitive should ever be here. This rule is belt-and-suspenders.
-*
-!.gitignore
-!sessions/
-!sessions/**
-# ...but never the atomic-write temp files (dotfiles) inside sessions/.
-sessions/.*

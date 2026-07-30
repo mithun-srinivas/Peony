@@ -4,24 +4,16 @@ import {
   STAY,
   FEATURES,
   OCCASIONS,
-  PACKAGES,
-  EVENT_PACKAGES,
-  EVENT_CLEANING,
-  CHILDREN,
   ASSISTANCE,
   SERVICES,
   HOUSE_RULES,
   LOCATION_POINTS,
 } from "./config";
 
-const inr = (n) => "₹" + n.toLocaleString("en-IN");
-
-// Real photos of Peony by Dhiya (from the property's Google Maps listing).
+// Real photos of Peony by Dhiya.
 const IMG = {
-  hero: "/hero.jpg", // dusk lantern-lit stone path by the pool
-  about: "/farm1.jpg", // lush green garden pathway
-  pool: "/farm2.jpg", // pool & landscaped grounds
-  gate: "/farm3.jpg", // tiled entrance gateway
+  hero: "/photos/villa-hero.jpg", // villa exterior at twilight
+  about: "/photos/8695.jpg", // bedroom
 };
 
 const uns = (id) =>
@@ -36,9 +28,9 @@ const AMENITIES = [
   { img: uns("1510925758641-869d353cecc7"), title: "Archery", text: "Take aim and test your steady hand." },
   { img: "/stage.jpg", title: "Stage", text: "An open-air stage by the pool for small gatherings." },
   { img: uns("1585937421612-70a008356fbe"), title: "Food", text: "Hearty, home-style meals prepared on request." },
-  { img: uns("1507652313519-d4e9174996dd"), title: "Bath Tub", text: "Soak, relax and unwind at your own pace." },
+  { img: "/photos/8768.jpg", title: "Bath Tub", text: "Soak, relax and unwind at your own pace." },
   { img: uns("1584622650111-993a426fbf0a"), title: "Hot Water", text: "24/7 hot water in every bathroom." },
-  { img: uns("1611892440504-42a792e24d32"), title: "Fully Air-conditioned", text: "Cool, comfortable rooms throughout." },
+  { img: "/photos/8772.jpg", title: "Fully Air-conditioned", text: "Cool, comfortable rooms throughout." },
   { img: "/parking.jpg", title: "Parking", text: "Ample private, on-site parking." },
 ];
 
@@ -50,7 +42,6 @@ export default function App() {
       <About />
       <Amenities />
       <PerfectFor />
-      <Pricing />
       <Gallery />
       <LocationSection />
       <Booking />
@@ -63,7 +54,6 @@ export default function App() {
 const NAV_LINKS = [
   { href: "#about", label: "The Villa" },
   { href: "#amenities", label: "Facilities" },
-  { href: "#pricing", label: "Packages" },
   { href: "#gallery", label: "Gallery" },
   { href: "#location", label: "Location" },
 ];
@@ -175,10 +165,10 @@ function Hero() {
             Check availability
           </a>
           <a
-            href="#pricing"
+            href="#about"
             className="w-full rounded-full border border-cream/50 px-8 py-4 text-base font-semibold text-cream transition hover:bg-cream/10 sm:w-auto"
           >
-            View packages
+            Explore the villa
           </a>
         </div>
       </div>
@@ -222,7 +212,7 @@ function About() {
         <div>
           <img
             src={IMG.about}
-            alt="Green garden pathway at the Peony villa"
+            alt="A bedroom at the Peony villa"
             className="aspect-4/5 w-full rounded-3xl object-cover shadow-2xl shadow-moss-800/20"
           />
           <div className="mt-8 rounded-3xl border border-moss-100 bg-white/60 p-6 sm:p-7">
@@ -271,127 +261,6 @@ function PerfectFor() {
   );
 }
 
-function Pricing() {
-  const [tab, setTab] = useState(0);
-  const group = PACKAGES[tab];
-  return (
-    <section id="pricing" className="scroll-mt-20 bg-sand/60 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-moss-500">
-            Stay packages
-          </p>
-          <h2 className="font-serif text-3xl font-600 leading-tight text-moss-800 sm:text-5xl">
-            Pick the package that suits your stay
-          </h2>
-          <p className="mt-4 text-moss-700/80">
-            Per-person pricing for up to 12 guests. Extra guests (with an extra bed, up to 8
-            more) are charged at the lower rate shown.
-          </p>
-        </div>
-
-        {/* Weekday / weekend toggle */}
-        <div className="mt-8 flex justify-center">
-          <div className="inline-flex rounded-full border border-moss-200 bg-white/70 p-1">
-            {PACKAGES.map((p, i) => (
-              <button
-                key={p.key}
-                type="button"
-                onClick={() => setTab(i)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition sm:px-6 ${
-                  tab === i ? "bg-moss-600 text-cream" : "text-moss-600 hover:bg-moss-50"
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="mt-3 text-center text-sm text-moss-500">{group.sub}</p>
-
-        {/* Tier cards */}
-        <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-3">
-          {group.tiers.map((t) => (
-            <div
-              key={t.name}
-              className={`relative flex flex-col rounded-3xl border bg-cream p-6 sm:p-7 ${
-                t.popular ? "border-moss-500 shadow-xl shadow-moss-800/10" : "border-moss-100"
-              }`}
-            >
-              {t.popular && (
-                <span className="absolute -top-3 left-6 rounded-full bg-moss-600 px-3 py-1 text-xs font-semibold text-cream">
-                  Most popular
-                </span>
-              )}
-              <h3 className="font-serif text-2xl font-600 text-moss-800">{t.name}</h3>
-              <p className="text-sm font-medium text-moss-500">{t.tag}</p>
-              <div className="mt-4">
-                <span className="font-serif text-4xl font-600 text-moss-700">{inr(t.price12)}</span>
-                <span className="text-sm text-moss-500"> / person</span>
-              </div>
-              <p className="mt-1 text-sm text-moss-500">
-                Extra guests {inr(t.priceExtra)} / person
-              </p>
-              <ul className="mt-5 space-y-2.5 border-t border-moss-100 pt-5">
-                {t.includes.map((inc) => (
-                  <li key={inc} className="flex items-start gap-2.5 text-sm text-moss-700/90">
-                    <span className="mt-0.5 text-moss-500">✓</span>
-                    {inc}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#booking"
-                className={`mt-6 rounded-xl px-5 py-3 text-center text-sm font-semibold transition ${
-                  t.popular
-                    ? "bg-moss-600 text-cream hover:bg-moss-700"
-                    : "border border-moss-200 text-moss-700 hover:bg-moss-50"
-                }`}
-              >
-                Book {t.name}
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {/* Event packages + children */}
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-moss-100 bg-cream p-6 sm:p-7">
-            <h3 className="font-serif text-xl font-600 text-moss-800">Event packages</h3>
-            <p className="mt-1 text-sm text-moss-500">Venue only</p>
-            <ul className="mt-4 space-y-3">
-              {EVENT_PACKAGES.map((e) => (
-                <li key={e.dur} className="flex items-center justify-between border-b border-moss-100 pb-3 text-moss-700">
-                  <span>{e.dur}</span>
-                  <span className="font-serif text-lg font-600">{inr(e.price)}</span>
-                </li>
-              ))}
-              <li className="flex items-center justify-between text-sm text-moss-500">
-                <span>Cleaning charges (all events)</span>
-                <span>{inr(EVENT_CLEANING)}</span>
-              </li>
-            </ul>
-          </div>
-          <div className="rounded-3xl border border-moss-100 bg-cream p-6 sm:p-7">
-            <h3 className="font-serif text-xl font-600 text-moss-800">Children</h3>
-            <ul className="mt-4 space-y-3">
-              {CHILDREN.map(([age, price]) => (
-                <li key={age} className="flex items-center justify-between border-b border-moss-100 pb-3 text-moss-700">
-                  <span>{age}</span>
-                  <span className="font-medium">{price}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-moss-500">
-              À la carte menu available, plus food delivery via Swiggy, Zomato & more.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Amenities() {
   return (
     <section id="amenities" className="scroll-mt-20 bg-sand/60 py-16 sm:py-24">
@@ -432,10 +301,19 @@ function Amenities() {
 
 function Gallery() {
   const shots = [
-    { src: IMG.hero, alt: "Lantern-lit stone pathway at dusk", cls: "sm:col-span-2 sm:row-span-2" },
-    { src: IMG.pool, alt: "Pool and landscaped grounds", cls: "" },
-    { src: IMG.gate, alt: "Tiled entrance gateway", cls: "" },
-    { src: IMG.about, alt: "Green garden pathway through the farm", cls: "sm:col-span-2" },
+    { src: "/photos/8683.jpg", alt: "The villa at twilight" },
+    { src: "/photos/8685.jpg", alt: "Living and dining hall" },
+    { src: "/photos/8695.jpg", alt: "Bedroom" },
+    { src: "/photos/8762.jpg", alt: "Bathtub with greenery" },
+    { src: "/photos/8682.jpg", alt: "Villa exterior and lawn" },
+    { src: "/photos/8686.jpg", alt: "Dining area" },
+    { src: "/photos/8696.jpg", alt: "Bedroom with mirror" },
+    { src: "/photos/8717.jpg", alt: "Board games" },
+    { src: "/photos/ext-8737.jpg", alt: "Villa veranda in the evening" },
+    { src: "/photos/8775.jpg", alt: "Bedroom" },
+    { src: "/photos/8718.jpg", alt: "Chess and games" },
+    { src: "/photos/ext-8684.jpg", alt: "Villa and stone pathway" },
+    { src: "/photos/ext-8741.jpg", alt: "Lantern-lit grounds at night" },
   ];
   return (
     <section id="gallery" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-6 sm:py-24">
@@ -444,12 +322,12 @@ function Gallery() {
           Gallery
         </p>
         <h2 className="font-serif text-3xl font-600 leading-tight text-moss-800 sm:text-5xl">
-          A peek around the farmhouse
+          A peek around the villa
         </h2>
       </div>
-      <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:grid-cols-4 sm:gap-4">
+      <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {shots.map((s, i) => (
-          <div key={i} className={`overflow-hidden rounded-2xl ${s.cls}`}>
+          <div key={i} className="overflow-hidden rounded-2xl">
             <img
               src={s.src}
               alt={s.alt}

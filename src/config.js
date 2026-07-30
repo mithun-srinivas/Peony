@@ -4,7 +4,7 @@
 
 // The WhatsApp number that booking requests are sent to.
 // FULL international format, digits only — country code + number, no "+"/spaces.
-export const WHATSAPP_NUMBER = "919663218182"; // +91 96632 18182
+export const WHATSAPP_NUMBER = "919110880158"; // +91 91108 80158
 
 export const STAY = {
   name: "Peony",
@@ -14,7 +14,7 @@ export const STAY = {
   locationFull: "Hoskote, near Bengaluru",
   instagram: "https://www.instagram.com/peony_farmstay/",
   mapUrl: "https://maps.app.goo.gl/LbSZL6EKPHcQs1Qi6",
-  phoneDisplay: "+91 96632 18182", // booking / call contact
+  phoneDisplay: "+91 91108 80158", // booking / call contact
   email: "hello@peonyfarmstay.in",
 };
 
