@@ -20,7 +20,7 @@ const uns = (id) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=80`;
 
 const AMENITIES = [
-  { img: uns("1602343168117-bb8ffe3e2e9f"), title: "Swimming Pool", text: "A private pool to cool off and lounge beside." },
+  { img: "/photos/wa-1.jpg", title: "Swimming Pool", text: "A private pool to cool off and lounge beside." },
   { img: uns("1475483768296-6163e08872a1"), title: "Bonfire", text: "Gather round the fire for warm, starry evenings." },
   { img: uns("1522869635100-9f4c5e86aa37"), title: "Movie Nights", text: "Cosy movie nights together in the living room." },
   { img: "/farm1.jpg", title: "Lush Green Farmhouse", text: "Acres of open, leafy green space to roam." },
@@ -302,18 +302,18 @@ function Amenities() {
 function Gallery() {
   const shots = [
     { src: "/photos/8683.jpg", alt: "The villa at twilight" },
+    { src: "/photos/wa-1.jpg", alt: "The pool on a bright day" },
     { src: "/photos/8685.jpg", alt: "Living and dining hall" },
     { src: "/photos/8695.jpg", alt: "Bedroom" },
     { src: "/photos/8762.jpg", alt: "Bathtub with greenery" },
-    { src: "/photos/8682.jpg", alt: "Villa exterior and lawn" },
-    { src: "/photos/8686.jpg", alt: "Dining area" },
-    { src: "/photos/8696.jpg", alt: "Bedroom with mirror" },
+    { src: "/photos/bathroom-sky.jpg", alt: "Skylit bathroom with bathtub" },
     { src: "/photos/8717.jpg", alt: "Board games" },
-    { src: "/photos/ext-8737.jpg", alt: "Villa veranda in the evening" },
+    { src: "/photos/pool-1.jpg", alt: "The pool glowing at dusk" },
+    { src: "/photos/8682.jpg", alt: "Villa exterior and lawn" },
     { src: "/photos/8775.jpg", alt: "Bedroom" },
-    { src: "/photos/8718.jpg", alt: "Chess and games" },
+    { src: "/photos/8691.jpg", alt: "Hallway to the rooms" },
     { src: "/photos/ext-8684.jpg", alt: "Villa and stone pathway" },
-    { src: "/photos/ext-8741.jpg", alt: "Lantern-lit grounds at night" },
+    { src: "/photos/8718.jpg", alt: "Chess and games" },
   ];
   return (
     <section id="gallery" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-6 sm:py-24">
@@ -325,9 +325,9 @@ function Gallery() {
           A peek around the villa
         </h2>
       </div>
-      <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {shots.map((s, i) => (
-          <div key={i} className="overflow-hidden rounded-2xl">
+          <div key={i} className="aspect-4/3 overflow-hidden rounded-2xl">
             <img
               src={s.src}
               alt={s.alt}
