@@ -94,7 +94,7 @@ export const ASSISTANCE = [
 ];
 
 export const SERVICES = [
-  "À la carte menu — pre-order during booking or order at the property.",
+  "You can either cook at the property, or order from our crafted menu right at the location.",
   "Food delivery via Swiggy, Zomato and other platforms.",
 ];
 

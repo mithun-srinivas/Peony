@@ -20,12 +20,13 @@ const uns = (id) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=80`;
 
 const AMENITIES = [
-  { img: "/photos/wa-1.jpg", title: "Swimming Pool", text: "A private pool to cool off and lounge beside." },
+  { img: "/farm1.jpg", title: "Lush Green Farmhouse", text: "Acres of open, leafy green space to roam." },
   { img: uns("1475483768296-6163e08872a1"), title: "Bonfire", text: "Gather round the fire for warm, starry evenings." },
   { img: uns("1522869635100-9f4c5e86aa37"), title: "Movie Nights", text: "Cosy movie nights together in the living room." },
-  { img: "/farm1.jpg", title: "Lush Green Farmhouse", text: "Acres of open, leafy green space to roam." },
+  { img: "/photos/wa-1.jpg", title: "Swimming Pool", text: "A private pool to cool off and lounge beside." },
   { img: "/pickleball.jpg", title: "Pickleball", text: "A small court beside the pool, all yours." },
   { img: uns("1510925758641-869d353cecc7"), title: "Archery", text: "Take aim and test your steady hand." },
+  { img: "/photos/8718.jpg", title: "Indoor Games", text: "Carrom, chess, cards and more for cosy evenings in." },
   { img: "/stage.jpg", title: "Stage", text: "An open-air stage by the pool for small gatherings." },
   { img: uns("1585937421612-70a008356fbe"), title: "Food", text: "Hearty, home-style meals prepared on request." },
   { img: "/photos/8768.jpg", title: "Bath Tub", text: "Soak, relax and unwind at your own pace." },
@@ -325,14 +326,14 @@ function Gallery() {
           A peek around the villa
         </h2>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <div className="columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
         {shots.map((s, i) => (
-          <div key={i} className="aspect-4/3 overflow-hidden rounded-2xl">
+          <div key={i} className="mb-3 break-inside-avoid overflow-hidden rounded-2xl sm:mb-4">
             <img
               src={s.src}
               alt={s.alt}
               loading="lazy"
-              className="h-full w-full object-cover transition duration-700 hover:scale-105"
+              className="w-full transition duration-700 hover:scale-[1.03]"
             />
           </div>
         ))}
