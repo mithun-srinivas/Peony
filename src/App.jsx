@@ -21,7 +21,7 @@ const uns = (id) =>
 
 const AMENITIES = [
   { img: "/farm1.jpg", title: "Lush Green Farmhouse", text: "Acres of open, leafy green space to roam." },
-  { img: uns("1475483768296-6163e08872a1"), title: "Bonfire", text: "Gather round the fire for warm, starry evenings." },
+  { img: "/photos/bonfire.jpg", title: "Bonfire", text: "Gather round the fire for warm, starry evenings." },
   { img: uns("1522869635100-9f4c5e86aa37"), title: "Movie Nights", text: "Cosy movie nights together in the living room." },
   { img: "/photos/wa-1.jpg", title: "Swimming Pool", text: "A private pool to cool off and lounge beside." },
   { img: "/pickleball.jpg", title: "Pickleball", text: "A small court beside the pool, all yours." },
@@ -309,6 +309,7 @@ function Gallery() {
     { src: "/photos/8762.jpg", alt: "Bathtub with greenery" },
     { src: "/photos/bathroom-sky.jpg", alt: "Skylit bathroom with bathtub" },
     { src: "/photos/8717.jpg", alt: "Board games" },
+    { src: "/photos/bonfire.jpg", alt: "Bonfire in the sunken fire pit" },
     { src: "/photos/pool-1.jpg", alt: "The pool glowing at dusk" },
     { src: "/photos/8682.jpg", alt: "Villa exterior and lawn" },
     { src: "/photos/8775.jpg", alt: "Bedroom" },
